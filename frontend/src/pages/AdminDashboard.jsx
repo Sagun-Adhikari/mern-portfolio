@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://mern-portfolio-ai5s.onrender.com/api";
 
 function ArrayManager(props) {
     const [items, setItems] = useState(props.items || []);

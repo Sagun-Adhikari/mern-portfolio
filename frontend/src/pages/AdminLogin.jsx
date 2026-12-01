@@ -17,7 +17,7 @@ function AdminLogin() {
         setLoading(true);
         setError("");
 
-        fetch("http://localhost:5000/api/admin/login", {
+        fetch("https://mern-portfolio-ai5s.onrender.com/api/admin/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

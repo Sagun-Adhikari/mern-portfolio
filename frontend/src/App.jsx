@@ -7,7 +7,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminProjects from "./pages/AdminProjects";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://mern-portfolio-ai5s.onrender.com/api";
 const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
 
 const technologyIcons = {

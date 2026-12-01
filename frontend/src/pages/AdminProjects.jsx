@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./AdminProjects.css";
 
-const API = "http://localhost:5000/api/projects";
+const API = "https://mern-portfolio-ai5s.onrender.com/api/projects";
 
 const technologiesList = [
     "React", "Node.js", "Express", "MongoDB", "JavaScript",
