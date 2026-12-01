@@ -211,7 +211,7 @@ function AdminProjects() {
             ])
         ];
 
-       const screenshotUrls = getScreenshotUrls(project.screenshots);
+       const screenshotUrls = getScreenshotUrls(form.screenshots);
         const projectData = {
             title: form.title,
             description: form.description,
