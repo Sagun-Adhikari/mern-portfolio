@@ -2797,3 +2797,178 @@ button {
         padding: 13px;
     }
 }
+
+/* ========================================
+   FINAL RESPONSIVE AND DESIGN FIXES
+======================================== */
+
+/* Keep Admin visible on every screen */
+@media (max-width: 520px) {
+    .admin-nav-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .navbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+    }
+
+    .navbar {
+        gap: 8px;
+    }
+}
+
+    .navbar-actions {
+        gap: 7px;
+    }
+
+    .navbar {
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}
+
+/* Clean hero image */
+.hero-profile-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.hero-profile-frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Remove floating labels */
+.floating-tag {
+    display: none !important;
+}
+
+/* Better project gallery */
+.project-modal-gallery {
+    width: 100%;
+    min-height: 250px;
+    background: #111;
+}
+
+.project-modal-gallery-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+}
+
+/* Better popup thumbnails */
+.gallery-thumbnail {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.gallery-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Better mobile popup */
+@media (max-width: 520px) {
+    .project-modal-overlay {
+        padding: 10px;
+    }
+
+    .project-modal {
+        width: 100%;
+        max-height: 94vh;
+        border-radius: 12px;
+    }
+
+    .project-modal-gallery {
+        min-height: 190px;
+    }
+
+    .project-modal-gallery-image {
+        max-height: 300px;
+    }
+
+    .project-modal-content {
+        padding: 18px;
+    }
+
+    .gallery-thumbnails {
+        gap: 8px;
+    }
+
+    .gallery-thumbnail {
+        flex-basis: 85px;
+        height: 60px;
+    }
+}
+
+/* Better image and card appearance */
+.project-card {
+    cursor: pointer;
+}
+
+.project-image img {
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+}
+
+/* Prevent mobile navbar overflow */
+@media (max-width: 380px) {
+    .logo {
+        font-size: 19px;
+    }
+
+    .navbar-actions {
+        gap: 5px;
+    }
+
+    .admin-nav-button {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+
+    .theme-toggle {
+        padding: 6px 7px;
+        font-size: 10px;
+    }
+
+    .mobile-menu-button {
+        width: 34px;
+        height: 36px;
+    }
+}
+.project-modal-overlay {
+    z-index: 3000 !important;
+}
+
+.project-modal-gallery {
+    width: 100%;
+    min-height: 250px;
+    background: #111;
+}
+
+.project-modal-gallery-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+}

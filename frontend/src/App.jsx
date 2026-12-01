@@ -9,6 +9,8 @@ import AdminProjects from "./pages/AdminProjects";
 
 const API_URL = "https://mern-portfolio-ai5s.onrender.com/api";
 const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
+const DEFAULT_HERO_IMAGE =
+    "https://i.pinimg.com/736x/b8/a2/aa/b8a2aa0fcc6db646402c0d1020703fa6.jpg";
 
 const technologyIcons = {
     React: "react/react-original.svg",
@@ -230,11 +232,7 @@ function App() {
         ""
     );
 
-    const displayImage = getValue(
-        profile,
-        ["profileImage", "image", "photo", "avatar"],
-        ""
-    );
+    const displayImage = DEFAULT_HERO_IMAGE;
 
     const displayResume = getValue(
         profile,
@@ -344,48 +342,59 @@ function App() {
     }
 
     function getProjectScreenshots(project) {
-        if (!project) {
-            return [];
-        }
+    if (!project) {
+        return [];
+    }
 
-        let screenshots = getValue(
-            project,
-            ["screenshots", "projectScreenshots", "gallery"],
-            []
-        );
+    let screenshots = getValue(
+        project,
+        ["screenshots", "projectScreenshots", "gallery", "images"],
+        []
+    );
 
-        if (typeof screenshots === "string") {
+    if (typeof screenshots === "string") {
+        try {
+            const parsed = JSON.parse(screenshots);
+            screenshots = Array.isArray(parsed)
+                ? parsed
+                : screenshots.split(/\r?\n/);
+        } catch (error) {
             screenshots = screenshots.split(/\r?\n/);
         }
-
-        if (!Array.isArray(screenshots)) {
-            screenshots = [];
-        }
-
-        const images = [];
-
-        const coverImage = getProjectImage(project);
-
-        if (coverImage) {
-            images.push(coverImage);
-        }
-
-        screenshots.forEach(function (item) {
-            let imageUrl = "";
-
-            if (typeof item === "string") {
-                imageUrl = item.trim();
-            } else if (item && typeof item === "object") {
-                imageUrl = getValue(item, ["url", "image", "src"], "");
-            }
-
-            if (imageUrl && !images.includes(imageUrl)) {
-                images.push(imageUrl);
-            }
-        });
-
-        return images;
     }
+
+    if (!Array.isArray(screenshots)) {
+        screenshots = [];
+    }
+
+    const images = [];
+
+    function addImage(item) {
+        let url = "";
+
+        if (typeof item === "string") {
+            url = item.trim();
+        } else if (item && typeof item === "object") {
+            url = getValue(
+                item,
+                ["url", "image", "src", "imageUrl", "screenshot"],
+                ""
+            );
+        }
+
+        if (url && !images.includes(url)) {
+            images.push(url);
+        }
+    }
+
+    addImage(getProjectImage(project));
+
+    screenshots.forEach(function (item) {
+        addImage(item);
+    });
+
+    return images;
+}
 
     function trackProject(project) {
         fetch(API_URL + "/analytics/track", {
@@ -709,10 +718,7 @@ function App() {
                         </div>
                     </div>
 
-                    <div className="floating-tag tag-python">Python</div>
-                    <div className="floating-tag tag-react">Full Stack</div>
-                    <div className="floating-tag tag-mongodb">Problem Solver</div>
-                </div>
+                   </div>
             </section>
 
             {/* TECHNOLOGY STRIP */}
